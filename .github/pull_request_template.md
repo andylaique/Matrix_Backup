@@ -1,45 +1,22 @@
-# Description
+Description
+This pull request introduces the core database models and schemas, establishing the application's foundational data layer. It maps out the necessary database tables, field types, and entity relationships to support upcoming feature development.
 
-Please include a summary of the change and which issue is fixed. 
-Please also include relevant motivation and context. 
-List any dependencies that are required for this change.
+What is this? A backend update implementing the foundational database models and data validation schemas.
+Why this? To create a robust, strongly typed data structures layer before building out API endpoints and business logic.
+How are you doing this? By defining modular Object-Relational Mapping (ORM) classes and setting up request/response data validation structures.
+Fixes
+Type of change
 
-Perhaps answering the following questions will help create a good description:
-* What is this?
-* Why this?
-* How are you doing this? 
+New feature (non-breaking change which adds functionality)
+Improvement
+How Has This Been Tested?
 
-Fixes # (issue) [Provide a link to the related Jira Task]
+Schema Generation: Generated and applied local database migrations to verify accurate table and constraint creation.
+Model Validation: Programmatically instantiated the new models with mock data to test type-checking and constraint validation rules.
+Checklist:
 
-## Type of change
-
-Specify the kind of PR/MR
-
-Please delete options that are not relevant.
-
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to not work as expected)
-- [ ] This change requires a documentation update
-- [ ] Optimization
-- [ ] Improvement
-- [ ] Bug fix
-
-# How Has This Been Tested?
-
-Please describe the tests that you ran to verify your changes. Provide instructions so we can reproduce. Please also list any relevant details for your test configuration
-
-- [ ] Test A - e.g Manually tested user creation
-- [ ] Test B
-
-
-# Checklist:
-
-- [ ] My code follows the style guidelines of this project
-- [ ] I have performed a self-review of my own code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
-- [ ] Any dependent changes have been merged and published in downstream modules
+My code follows the style guidelines of this project
+I have performed a self-review of my own code
+I have commented my code, particularly in hard-to-understand areas
+My changes generate no new warnings
+-New and existing unit tests pass locally with my changes
