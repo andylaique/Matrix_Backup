@@ -1,5 +1,3 @@
-Description
-This pull request introduces the core database schemas and models to establish the project's data layer. It defines the structured object mappings, relationship constraints, and data validation rules required to support upcoming API feature implementations.
 Context Questions
 
 - What is this? A backend architecture update that implements the foundational database models and data schemas.
