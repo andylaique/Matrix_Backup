@@ -1,3 +1,6 @@
+import uuid
+from sqlalchemy.dialects.postgresql import ENUM as PostgresEnum, UUID
+
 from database import Base
 from sqlalchemy import (
     Column,
@@ -7,17 +10,24 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
+from enum import Enum as PyEnum
 
-from database import Base
 
 class Registration(Base):
     __tablename__ = "registration"
-
-    user_id = Column(Integer, primary_key=True, index=True)
-    username = Column(String, unique=True, nullable=False)
-    email = Column(String, unique=True, nullable=False)
-    password_hash = Column(String, nullable=False)
+    user_id = Column(UUID(as_uuid=True), primary_key=True, index=True, default=uuid.uuid4)
+    first_name = Column(String, nullable=False)
+    last_name = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    email_hash = Column(String, unique=True, index=True, nullable=False)   
+    password = Column(String, nullable=False)
     location = Column(String, nullable=False)
+    role = Column(String, default="user", nullable=False)
     created_at = Column(DateTime, nullable=False, default=func.now())
 
-    metrics = relationship("Metrics", back_populates="user")
+
+class UserRole(str, PyEnum):
+    USER = "user"
+    ADMIN = "admin"
+
+user_role_db_enum = PostgresEnum(UserRole, name="user_roles", create_type=True)

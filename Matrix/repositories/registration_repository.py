@@ -1,4 +1,4 @@
-from models.registration import Registration
+from Matrix.models.registration import Registration
 from sqlalchemy.orm import Session
 
 class RegistrationRepository:
@@ -10,6 +10,13 @@ class RegistrationRepository:
 
     def get_by_email(self, db: Session, email: str):
         return db.query(self.model).filter(self.model.email == email).first()
+
+    def get_by_first_name(self, db: Session, first_name: str, last_name: str):
+        return db.query(self.model).filter(
+            self.model.first_name == first_name,
+            self.model.last_name == last_name
+        ).first()
+
 
     def list_users(self, db: Session):
         return db.query(self.model).all()
