@@ -80,14 +80,14 @@ def logout(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
 
 @router.post("/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    user = registration.get_user_by_email(db, email=form_data.username.strip())
+    user = registration.get_user_by_name_string(db, full_name_string=form_data.username)
     
     if not user or not registration.verify_password(form_data.password, user.password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password",
+            detail="Incorrect name or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
         
-    access_token = registration.create_access_token(data={"sub": user.email})
+    access_token = registration.create_access_token(data={"sub": f"{user.first_name} {user.last_name}"})
     return {"access_token": access_token, "token_type": "bearer"}

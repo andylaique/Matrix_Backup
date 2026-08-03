@@ -39,4 +39,4 @@ class RegistrationRepository:
         db.delete(db_obj)
         db.commit()
 
-registration_repository = RegistrationRepository()
+registration= RegistrationRepository()
