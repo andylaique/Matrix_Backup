@@ -1,8 +1,8 @@
 from fastapi import FastAPI
-from routers import registration, metrics
+from Matrix.routers import registration, metrics
 from database import Base, engine
 
-import models
+import Matrix.models
 
 Base.metadata.create_all(bind=engine)
 
