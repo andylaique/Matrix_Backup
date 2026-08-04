@@ -6,7 +6,7 @@ from config import settings
 from database import get_db
 from Matrix.services import registration
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="registration/login/")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="user/login")
 
 def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     credentials_exception = HTTPException(
@@ -23,7 +23,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     except jwt.PyJWTError:
         raise credentials_exception
 
-    user = registration.get_user_by_firstname(db, firstname=firstname, lastname=payload.get("lastname"))
+    user = registration.get_user_by_name_string(db, full_name_string=firstname)
     if user is None:
         raise credentials_exception
         

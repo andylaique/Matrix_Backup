@@ -26,6 +26,7 @@ class Registration(Base):
     created_at = Column(DateTime, nullable=False, default=func.now())
     is_verified = Column(Boolean, nullable=False, default=False)
 
+    metrics = relationship("Metrics", back_populates="user")
 
 class UserRole(str, PyEnum):
     USER = "user"
