@@ -1,7 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
+from config import settings 
 
-database_url = "postgresql+psycopg2://postgres:postgres@localhost:5432/securereader_db"
+database_url = settings.DATABASE_URL
 
 engine = create_engine(database_url, echo=False, future=True)
 
@@ -15,4 +16,3 @@ def get_db():
         yield db
     finally:
         db.close()
- 
