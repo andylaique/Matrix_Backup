@@ -36,12 +36,6 @@ def list_users(db: Session):
     return registration.list_users(db)
 
 def create_user(db: Session, data: RegistrationCreate):
-    existing_first_name = get_user_by_first_name(db, data.first_name, data.last_name)
-    if existing_first_name:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="User with this name already exists"
-        )
-        
     target_hash = hash_email(data.email)
     existing_email = db.query(registration.model).filter(
         registration.model.email_hash == target_hash
@@ -49,7 +43,7 @@ def create_user(db: Session, data: RegistrationCreate):
     
     if existing_email:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="Email already registered"
+            status_code=status.HTTP_400_BAD_REQUEST, detail="User with this Email already registered"
         )
 
     user_data = data.model_dump()

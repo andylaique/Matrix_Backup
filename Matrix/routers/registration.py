@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, status, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
-from Matrix.services.crypto import decrypt_email, encrypt_email
+from Matrix.services.crypto import decrypt_email
 from uuid import UUID
 from database import get_db
 from Matrix.schemas.registration import RegistrationCreate, RegistrationRead, RegistrationUpdate 
@@ -9,9 +9,9 @@ from Matrix.services import registration
 
 router = APIRouter(prefix="/registration", tags=["registration"])
 
-profile_router = APIRouter(prefix="/user_profile", tags=["user_profile"])
+profile_router = APIRouter(prefix="/user", tags=["user"])
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="registration/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="user/login")
 
 
 @router.get("/", response_model=list[RegistrationRead])
@@ -69,17 +69,7 @@ def get_user(user_id: UUID, db: Session = Depends(get_db)):
 
 @router.post("/", response_model=RegistrationRead, status_code=status.HTTP_201_CREATED)
 def create_user(data: RegistrationCreate, db: Session = Depends(get_db)):
-
-    existing_user = registration.get_user_by_first_name(db, first_name=data.first_name, last_name=data.last_name)    
-    if existing_user:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, 
-            detail="User with this name already registered"
-        )
-    encrypted_email = encrypt_email(data.email) 
-    db_data = data.model_copy(update={"email": encrypted_email})
-
-    new_user = registration.create_user(db, db_data)
+    new_user = registration.create_user(db, data)
     if not new_user:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -97,7 +87,6 @@ def create_user(data: RegistrationCreate, db: Session = Depends(get_db)):
         "role": new_user.role,
         "created_at": getattr(new_user, "created_at", None)
     }
-
 
 
 @profile_router.put("/{user_id}", response_model=RegistrationRead)
@@ -126,7 +115,6 @@ def update_user(
     }
 
 
-
 @profile_router.delete("/{user_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_user(user_id: UUID, db: Session = Depends(get_db)):
     registration.get_user(db, user_id)
@@ -137,7 +125,7 @@ def delete_user(user_id: UUID, db: Session = Depends(get_db)):
 @profile_router.post("/logout", status_code=status.HTTP_200_OK)
 def logout(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     try:
-        from Matrix.models.registration import TokenBlacklist  # Adjust import to match your model file
+        from Matrix.models.registration import TokenBlacklist  
         
         is_blacklisted = db.query(TokenBlacklist).filter(TokenBlacklist.token == token).first()
         if is_blacklisted:
@@ -154,7 +142,8 @@ def logout(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
         
     return {"detail": "Successfully logged out from server-side"}
 
-@router.post("/login")
+
+@profile_router.post("/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     user = registration.get_user_by_name_string(db, full_name_string=form_data.username)
     

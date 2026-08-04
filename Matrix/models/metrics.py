@@ -16,4 +16,4 @@ class Metrics(Base):
     datetimestamp = Column(DateTime, nullable=False, default=func.now())
     
 
-    user = relationship("Registration", back_populates="metrics")
+   # user = relationship("Registration", back_populates="metrics")
