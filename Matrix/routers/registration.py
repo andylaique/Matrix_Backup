@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, status, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
-from Matrix.services.crypto import decrypt_email
+from Matrix.services.crypto import decrypt_email, hash_email
 from uuid import UUID
 from database import get_db
 from Matrix.schemas.registration import RegistrationCreate, RegistrationRead, RegistrationUpdate 
@@ -145,12 +145,22 @@ def logout(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
 
 @profile_router.post("/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
-    user = registration.get_user_by_name_string(db, full_name_string=form_data.username)
+    target_hash = hash_email(form_data.username)
+    
+    from Matrix.models.registration import Registration
+    user = db.query(Registration).filter(Registration.email_hash == target_hash).first()
     
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect name or password",
+            detail="Incorrect email or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+        
+    if not registration.verify_password(form_data.password, user.password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect email or password",
             headers={"WWW-Authenticate": "Bearer"},
         )
         

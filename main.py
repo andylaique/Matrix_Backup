@@ -3,7 +3,8 @@ from Matrix.routers import registration as registration_router, metrics as metri
 from database import Base, engine
 from auth import oauth2_scheme
 
-import Matrix.models
+from Matrix.models.registration import Registration
+from Matrix.models.metrics import Metrics
 
 Base.metadata.create_all(bind=engine)
 
