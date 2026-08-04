@@ -8,8 +8,8 @@ from secure_reader.models.metrics import Metrics
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="SECUREREADER API", version="0.1.0")
+secure_reader = FastAPI(title="SECUREREADER API", version="0.1.0")
 
-app.include_router(registration_router.router)
-app.include_router(registration_router.profile_router)
-app.include_router(metrics_router.router)
+secure_reader.include_router(registration_router.router)
+secure_reader.include_router(registration_router.profile_router)
+secure_reader.include_router(metrics_router.router)
