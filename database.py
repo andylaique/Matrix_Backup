@@ -1,13 +1,30 @@
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
-from config import settings 
 
-database_url = settings.DATABASE_URL
+LOCAL_DATABASE_URL = (
+    "postgresql://postgres:postgres@localhost:5432/securereader_db"
+)
 
-engine = create_engine(database_url, echo=False, future=True)
+database_url = os.getenv("DATABASE_URL", LOCAL_DATABASE_URL)
 
-SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace(
+        "postgres://", "postgresql://", 1
+    )
 
+
+engine = create_engine(
+    database_url,
+    pool_pre_ping=True,
+    )
+
+SessionLocal = sessionmaker(
+    autocommit=False,
+    autoflush=False,
+    bind=engine,
+)
 Base = declarative_base()
 
 def get_db():

@@ -1,4 +1,5 @@
-from Matrix.models.registration import Registration
+
+from secure_reader.models.registration import Registration
 from sqlalchemy.orm import Session
 
 class RegistrationRepository:
