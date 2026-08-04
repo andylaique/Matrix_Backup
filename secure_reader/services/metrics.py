@@ -1,6 +1,6 @@
 from sqlalchemy.orm import Session
-from Matrix.repositories.metrics import metrics
-from Matrix.schemas.metrics import MetricsCreate, MetricsUpdate
+from secure_reader.repositories.metrics import metrics
+from secure_reader.schemas.metrics import MetricsCreate, MetricsUpdate
 
 def list_metrics(db: Session):
     return metrics.list_metrics(db)

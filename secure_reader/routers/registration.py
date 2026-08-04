@@ -1,11 +1,11 @@
 from fastapi import APIRouter, Depends, status, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm, OAuth2PasswordBearer
 from sqlalchemy.orm import Session
-from Matrix.services.crypto import decrypt_email, hash_email
+from secure_reader.services.crypto import decrypt_email, hash_email
 from uuid import UUID
 from database import get_db
-from Matrix.schemas.registration import RegistrationCreate, RegistrationRead, RegistrationUpdate 
-from Matrix.services import registration
+from secure_reader.schemas.registration import RegistrationCreate, RegistrationRead, RegistrationUpdate 
+from secure_reader.services import registration
 
 router = APIRouter(prefix="/registration", tags=["registration"])
 
@@ -125,7 +125,7 @@ def delete_user(user_id: UUID, db: Session = Depends(get_db)):
 @profile_router.post("/logout", status_code=status.HTTP_200_OK)
 def logout(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
     try:
-        from Matrix.models.registration import TokenBlacklist  
+        from secure_reader.models.registration import TokenBlacklist  
         
         is_blacklisted = db.query(TokenBlacklist).filter(TokenBlacklist.token == token).first()
         if is_blacklisted:
@@ -147,7 +147,7 @@ def logout(token: str = Depends(oauth2_scheme), db: Session = Depends(get_db)):
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     target_hash = hash_email(form_data.username)
     
-    from Matrix.models.registration import Registration
+    from secure_reader.models.registration import Registration
     user = db.query(Registration).filter(Registration.email_hash == target_hash).first()
     
     if not user:

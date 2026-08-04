@@ -4,7 +4,7 @@ import jwt
 from sqlalchemy.orm import Session
 from config import settings
 from database import get_db
-from Matrix.services import registration
+from secure_reader.services import registration
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="user/login")
 

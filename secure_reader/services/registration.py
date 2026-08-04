@@ -7,9 +7,9 @@ from typing import Optional
 import bcrypt
 import jwt 
 from config import settings
-from Matrix.repositories.registration import registration
-from Matrix.schemas.registration import RegistrationUpdate, RegistrationCreate
-from Matrix.services.crypto import encrypt_email, decrypt_email, hash_email 
+from secure_reader.repositories.registration import registration
+from secure_reader.schemas.registration import RegistrationUpdate, RegistrationCreate
+from secure_reader.services.crypto import encrypt_email, decrypt_email, hash_email 
 
 def get_user(db: Session, user_id: UUID):
     user = registration.get(db, user_id)

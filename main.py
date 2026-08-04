@@ -1,10 +1,10 @@
 from fastapi import FastAPI, Depends
-from Matrix.routers import registration as registration_router, metrics as metrics_router
+from secure_reader.routers import registration as registration_router, metrics as metrics_router
 from database import Base, engine
 from auth import oauth2_scheme
 
-from Matrix.models.registration import Registration
-from Matrix.models.metrics import Metrics
+from secure_reader.models.registration import Registration
+from secure_reader.models.metrics import Metrics
 
 Base.metadata.create_all(bind=engine)
 

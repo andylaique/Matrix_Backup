@@ -1,4 +1,6 @@
-from Matrix.models.metrics import Metrics
+from os import read
+
+from secure_reader.models.metrics import Metrics
 from sqlalchemy.orm import Session
 
 class MetricRepository:

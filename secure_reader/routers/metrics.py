@@ -2,8 +2,8 @@ from auth import get_current_user
 from fastapi import APIRouter, Depends, status, HTTPException
 from sqlalchemy.orm import Session
 from database import get_db
-from Matrix.schemas.metrics import MetricsUpdate, MetricsCreate, MetricsRead
-from Matrix.services import metrics
+from secure_reader.schemas.metrics import MetricsUpdate, MetricsCreate, MetricsRead
+from secure_reader.services import metrics
 
 router = APIRouter(prefix="/metrics", tags=["metrics"], dependencies=[Depends(get_current_user)])
 
