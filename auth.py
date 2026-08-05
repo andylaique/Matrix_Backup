@@ -1,6 +1,6 @@
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
-import jwt
+from jose import jwt
 from sqlalchemy.orm import Session
 from config import settings
 from database import get_db
@@ -20,7 +20,7 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
         firstname: str = payload.get("sub")
         if firstname is None:
             raise credentials_exception
-    except jwt.PyJWTError:
+    except jwt.JWTError:
         raise credentials_exception
 
     user = registration.get_user_by_name_string(db, full_name_string=firstname)

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from datetime import datetime, timedelta, timezone
 from typing import Optional
 import bcrypt
-import jwt 
+from jose import jwt 
 from config import settings
 from secure_reader.repositories.registration import registration
 from secure_reader.schemas.registration import RegistrationUpdate, RegistrationCreate
