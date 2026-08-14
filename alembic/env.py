@@ -1,7 +1,6 @@
-# Add these imports at the very top
 import sys
 import os
-sys.path.append(os.getcwd())  # Allow Alembic to see your project files
+sys.path.append(os.getcwd())  
 
 from database import Base
 from secure_reader.models.registration import Registration
