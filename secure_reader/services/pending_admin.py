@@ -55,7 +55,6 @@ def approve_pending_admin(db: Session, pending_id: UUID, current_user):
     pending.approved_by_ids = ",".join(approved_ids)
     
     if pending.approval_count >= APPROVAL_THRESHOLD:
-        
         new_password = os.getenv("DEFAULT_ADMIN_PASSWORD") 
 
         registration.create_user(db, {
@@ -67,19 +66,12 @@ def approve_pending_admin(db: Session, pending_id: UUID, current_user):
             "role": "admin"
         })
 
-        send_email(
-            to_email=pending.email,
-            subject="Welcome! Your Admin Account is Ready",
-            html_content=f"""
-            <h2>Welcome to SecureReader!</h2>
-            <p>Your administrator account has been approved by the team.</p>
-            <p><strong>Email:</strong> {pending.email}<br>
-            <strong>Temporary Password:</strong> {new_password}</p>
-            <p>Please log in and change your password immediately.</p>
-            """
-        )
-        
         pending_admin.delete(db, pending) 
+
         return {"detail": "Approved! Admin account created.", "status": "approved"}
+    
+    pending_admin.update(db, pending, {})
+    return {"detail": f"Approved ({pending.approval_count}/{APPROVAL_THRESHOLD}). Waiting for more votes."}
+
 def list_pending_admins(db: Session):
     return pending_admin.list_pending(db)

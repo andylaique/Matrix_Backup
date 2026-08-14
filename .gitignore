@@ -12,3 +12,7 @@ __pycache__
 env1/
 *pem/
 *.pem
+
+# Alembic
+alembic/__pycache__/
+alembic/versions/__pycache__/

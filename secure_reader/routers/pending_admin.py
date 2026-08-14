@@ -49,3 +49,20 @@ def list_pending_approvals(
         )
     
     return pending_admin_service.list_pending_admins(db)
+
+@router.delete("/reject/{pending_id}", status_code=status.HTTP_200_OK)
+def reject_admin_request(
+    pending_id: UUID, 
+    db: Session = Depends(get_db),
+    current_user = Depends(get_current_user)
+):
+    if current_user.role != "admin":
+        raise HTTPException(status_code=403, detail="Only admins can reject requests.")
+    
+    pending = pending_admin_service.get(db, pending_id)
+    if not pending:
+        raise HTTPException(404, "Pending request not found")
+    
+    pending_admin_service.delete(db, pending)
+    
+    return {"message": "Request rejected and deleted."}
