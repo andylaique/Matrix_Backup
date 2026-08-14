@@ -1,3 +1,5 @@
+from jose import jwt
+from config import settings
 from secure_reader.limiter import limiter
 from auth import get_current_user
 from fastapi import APIRouter, Depends, status, HTTPException, Request
@@ -158,8 +160,6 @@ def reset_password(
     db: Session = Depends(get_db)
 ):
     try:
-        from jose import jwt
-        from config import settings
         payload = jwt.decode(data.reset_token, settings.PUBLIC_KEY, algorithms=["RS256"])
         user_id = payload.get("sub")
         if not user_id:

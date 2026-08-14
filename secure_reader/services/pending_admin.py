@@ -45,14 +45,15 @@ def approve_pending_admin(db: Session, pending_id: UUID, current_user):
     pending = pending_admin.get(db, pending_id)
     if not pending:
         raise HTTPException(404, "Pending request not found")
-    
-    approved_ids = pending.approved_by_ids.split(",") if pending.approved_by_ids else []
-    if str(current_user.user_id) in approved_ids:
+
+    if current_user.user_id in pending.approved_by_ids:
         raise HTTPException(400, "You have already approved this request.")
+        
+    pending.approved_by_ids = pending.approved_by_ids + [current_user.user_id]
     
     pending.approval_count += 1
-    approved_ids.append(str(current_user.user_id))
-    pending.approved_by_ids = ",".join(approved_ids)
+    
+    db.commit()
     
     if pending.approval_count >= APPROVAL_THRESHOLD:
         new_password = os.getenv("DEFAULT_ADMIN_PASSWORD") 
@@ -62,15 +63,15 @@ def approve_pending_admin(db: Session, pending_id: UUID, current_user):
             "last_name": pending.last_name,
             "email": pending.email,
             "password": new_password,
-            "location": "System",
+            "location": pending.location,
             "role": "admin"
         })
 
         pending_admin.delete(db, pending) 
+        db.commit()
 
         return {"detail": "Approved! Admin account created.", "status": "approved"}
     
-    pending_admin.update(db, pending, {})
     return {"detail": f"Approved ({pending.approval_count}/{APPROVAL_THRESHOLD}). Waiting for more votes."}
 
 def list_pending_admins(db: Session):
