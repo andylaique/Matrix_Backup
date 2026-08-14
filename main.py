@@ -12,7 +12,7 @@ from secure_reader.models.metrics import Metrics
 from secure_reader.models.pending_admin import PendingAdmin
 from secure_reader.routers import pending_admin as pending_admin_router
 
-
+#Base.metadata.create_all(bind=engine)
 
 secure_reader = FastAPI(title="SECUREREADER API", version="0.1.0")
 secure_reader.state.limiter = limiter

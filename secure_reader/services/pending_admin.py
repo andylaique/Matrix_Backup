@@ -49,7 +49,7 @@ def approve_pending_admin(db: Session, pending_id: UUID, current_user):
     if current_user.user_id in pending.approved_by_ids:
         raise HTTPException(400, "You have already approved this request.")
         
-    pending.approved_by_ids = pending.approved_by_ids + [current_user.user_id]
+    pending.approved_by_ids.append(current_user.user_id)
     
     pending.approval_count += 1
     
