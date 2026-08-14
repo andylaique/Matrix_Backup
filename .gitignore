@@ -9,4 +9,10 @@ __pycache__/
 .vscode/
 .venv/
 __pycache__
- env1 
+env1/
+*pem/
+*.pem
+
+# Alembic
+alembic/__pycache__/
+alembic/versions/__pycache__/

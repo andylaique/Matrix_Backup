@@ -6,7 +6,8 @@ from sqlalchemy import (
     Column,
     Boolean,
     DateTime,
-    String
+    String,
+    Integer
 )
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
@@ -25,11 +26,21 @@ class Registration(Base):
     role = Column(String, default="user", nullable=False)
     created_at = Column(DateTime, nullable=False, default=func.now())
     is_verified = Column(Boolean, nullable=False, default=False)
+    last_active = Column(DateTime, nullable=True, default=func.now()) 
+
 
     metrics = relationship("Metrics", back_populates="user")
+    pending_requests = relationship("PendingAdmin", foreign_keys="[PendingAdmin.requested_by]")
 
 class UserRole(str, PyEnum):
     USER = "user"
     ADMIN = "admin"
 
 user_role_db_enum = PostgresEnum(UserRole, name="user_roles", create_type=True)
+
+class TokenBlacklist(Base):
+    __tablename__ = "token_blacklist"
+
+    id = Column(Integer, primary_key=True, index=True)
+    token = Column(String, unique=True, nullable=False)
+    blacklisted_at = Column(DateTime, default=func.now())
