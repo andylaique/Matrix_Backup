@@ -56,13 +56,16 @@ def reject_admin_request(
     db: Session = Depends(get_db),
     current_user = Depends(get_current_user)
 ):
+    if not current_user:
+        raise HTTPException(status_code=401, detail="Authentication required.")
+
     if current_user.role != "admin":
         raise HTTPException(status_code=403, detail="Only admins can reject requests.")
     
-    pending = pending_admin_service.get(db, pending_id)
+    pending = pending_admin_service.get_pending_admin(db, pending_id)
     if not pending:
         raise HTTPException(404, "Pending request not found")
     
-    pending_admin_service.delete(db, pending)
+    pending_admin_service.delete_pending_admin(db, pending)
     
     return {"message": "Request rejected and deleted."}

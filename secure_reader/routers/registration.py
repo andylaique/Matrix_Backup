@@ -150,7 +150,9 @@ def forgot_password(
         data={"sub": str(user.user_id)},
         expires_delta=timedelta(minutes=3)
     )
-        
+
+    print(f"🔐 RESET TOKEN FOR DEV: {reset_token}")
+
     return {"detail": "A reset link has been sent to your email."}
 
 
