@@ -15,6 +15,7 @@ class PendingAdminRead(BaseModel):
     email: str
     first_name: str
     last_name: str
+    location: str = "Not Specified"
     requested_by: UUID
     approval_count: int
     requested_at: datetime
